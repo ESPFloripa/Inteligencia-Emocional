@@ -1,414 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aula EAD - Inteligência Emocional</title>
-    <!-- Carrega o Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
-    <!-- Importa a fonte Inter --><link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Define a fonte Inter como padrão */
-        body {
-            font-family: 'Inter', sans-serif;
-            /* Suaviza a rolagem ao clicar nos links do menu */
-            scroll-behavior: smooth;
-        }
-        /* Estilo para o <details> (accordion) */
-        details > summary {
-            list-style: none; /* Remove o marcador padrão */
-            padding: 1rem;
-            background-color: #f9fafb; /* gray-50 */
-            border: 1px solid #e5e7eb; /* gray-200 */
-            border-radius: 0.375rem;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
-        details > summary:hover {
-            background-color: #f3f4f6; /* gray-100 */
-        }
-        details[open] > summary {
-            border-bottom-left-radius: 0;
-            border-bottom-right-radius: 0;
-            background-color: #f3f4f6; /* gray-100 */
-        }
-        /* Container do conteúdo do accordion (para o vídeo) */
-        details > div {
-            border: 1px solid #e5e7eb; /* gray-200 */
-            border-top: 0;
-            padding: 1rem;
-            border-bottom-left-radius: 0.375rem;
-            border-bottom-right-radius: 0.375rem;
-        }
-        details > summary::after {
-            content: '+'; /* Ícone de expandir */
-            float: right;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #3b82f6; /* blue-500 */
-        }
-        details[open] > summary::after {
-            content: '−'; /* Ícone de recolher */
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inteligência Emocional | ESP Florianópolis</title>
 
-        /* --- ESTILOS PARA O FLIP CARD --- */
-        .flip-card {
-            perspective: 1000px; /* Efeito 3D */
-            background-color: transparent;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-        /* Regra para virar o card no hover, focus (clique mobile) e active */
-        .flip-card:hover .flip-card-inner,
-        .flip-card:focus .flip-card-inner,
-        .flip-card:active .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden; /* Safari */
-            backface-visibility: hidden;
-            border-radius: 0.75rem; /* rounded-xl */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem; /* p-6 */
-            text-align: center;
-        }
-        .flip-card-front {
-            /* Estilo da frente (fundo e cor definidos inline nos cards) */
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-            /* Estilo do verso */
-            background-color: #2563eb; /* bg-blue-600 */
-            color: white;
-            /* Permite rolagem se o texto for muito longo */
-            overflow-y: auto; 
-            justify-content: flex-start; /* Alinha texto no topo */
-            align-items: flex-start;
-            text-align: left;
-        }
-        /* --- FIM DOS ESTILOS FLIP CARD --- */
+  <meta name="description" content="Aula EAD - Inteligência Emocional. Especialização em Liderança e Gestão em Saúde - Escola de Saúde Pública de Florianópolis.">
 
-        /* --- ANIMAÇÃO DE SHAKE PARA SENHA ERRADA --- */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-        .shake {
-            animation: shake 0.3s ease-in-out;
-        }
-    </style>
+  <style>
+    :root {
+      /* Altura da barra de aviso do Apps Script */
+      --barra-google: 10pt;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+
+    /* Moldura que recorta o topo do iframe */
+    .moldura {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* O iframe sobe pela altura da barra e ganha altura extra
+       equivalente, ocultando o aviso do Google */
+    .moldura iframe {
+      position: absolute;
+      top: calc(-1 * var(--barra-google));
+      left: 0;
+      width: 100%;
+      height: calc(100% + var(--barra-google));
+      border: 0;
+      display: block;
+    }
+  </style>
 </head>
-<body class="bg-gray-100 text-gray-800">
 
-    <!-- TELA DE LOGIN (OVERLAY) -->
-    <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-cover bg-center p-4" style="background-image: url('https://i.imgur.com/gymTwi6.jpeg');">
-        <!-- Fundo alterado para bg-black/25 --><div id="login-box" class="bg-black/50 rounded-xl shadow-2xl p-8 max-w-lg w-full text-center text-white transition-transform duration-300">
-            
-            <h1 class="text-2xl font-bold">Especialização em Liderança e Gestão em Saúde</h1>
-            <h2 class="text-xl font-semibold text-cyan-200 mt-2">Inteligência Emocional e Fenômenos Psicológicos</h2>
-            <p class="text-sm mt-2">Escola de Saúde Pública de Florianópolis</p>
-            
-            <hr class="my-6 border-white/30">
-            
-            <p class="text-sm font-semibold">Conteúdo restrito aos alunos regularmente matriculados no curso</p>
-            <p class="text-sm mt-4">Por favor, insira a senha para acessar esta aula:</p>
-            
-            <input id="password-input" type="password" class="mt-2 w-full p-3 rounded text-gray-900 border-2 border-transparent focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300" placeholder="Digite a senha">
-            
-            <button id="login-button" class="mt-4 w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition-all duration-200">
-                Entrar
-            </button>
-            
-            <p id="error-message" class="hidden text-red-400 text-sm mt-3 font-semibold">Senha incorreta. Tente novamente.</p>
-        </div>
-    </div>
+<body>
 
-    <!-- CONTEÚDO PRINCIPAL DA AULA (INICIALMENTE OCULTO) -->
-    <div id="main-content" class="hidden">
-        <!-- Cabeçalho com sobreposição mais escura --><header class="shadow-lg sticky top-0 z-10 bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.imgur.com/gymTwi6.jpeg');">
-            <!-- Navegação Principal (Título) --><nav class="max-w-6xl mx-auto px-4 py-8">
-                <div class="flex flex-col md:flex-row justify-between md:items-center">
-                    <div>
-                        <h1 class="text-xl font-bold text-white">Especialização em Liderança e Gestão em Saúde</h1>
-                        <!-- Subtítulo alterado para text-white --><p class="text-sm text-white">Escola de Saúde Pública de Florianópolis</p>
-                    </div>
-                    <!-- Título da Aula com cor mais clara --><h2 class="text-3xl font-semibold text-cyan-200 mt-2 md:mt-0">Inteligência Emocional e Fenômenos Psicológicos</h2>
-                </div>
-            </nav>
-
-            <!-- Menu de Acesso Rápido com botões mais opacos --><div class="w-full border-t border-white/30">
-                <nav class="max-w-5xl mx-auto flex justify-center items-center gap-2 md:gap-4 py-2 px-4 overflow-x-auto whitespace-nowrap">
-                    <a href="#atividade1" class="text-white font-medium rounded-lg text-sm px-4 py-2 bg-white/20 hover:bg-white/30 transition-all duration-200">Atividade 1</a>
-                    <a href="#atividade2" class="text-white font-medium rounded-lg text-sm px-4 py-2 bg-white/20 hover:bg-white/30 transition-all duration-200">Atividade 2</a>
-                    <a href="#atividade3" class="text-white font-medium rounded-lg text-sm px-4 py-2 bg-white/20 hover:bg-white/30 transition-all duration-200">Atividade 3</a>
-                    <a href="#atividade4" class="text-white font-medium rounded-lg text-sm px-4 py-2 bg-white/20 hover:bg-white/30 transition-all duration-200">Atividade 4</a>
-                    <a href="#atividade5" class="text-white font-medium rounded-lg text-sm px-4 py-2 bg-white/20 hover:bg-white/30 transition-all duration-200">Atividade 5</a>
-                </nav>
-            </div>
-        </header>
-
-        <!-- Conteúdo Principal --><main class="max-w-5xl mx-auto p-4 md:p-8 space-y-8">
-
-            <!-- Atividade 1 --><section id="atividade1" class="bg-white p-6 md:p-8 rounded-xl shadow-lg transition-all hover:shadow-xl scroll-mt-40">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-2xl font-bold text-blue-700">Atividade 1: Introdução sobre Inteligência Emocional</h3>
-                    <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full whitespace-nowrap">25 minutos</span>
-                </div>
-                <p class="text-gray-600 mb-6">Assista aos vídeos abaixo para uma introdução ao tema. Clique no título para expandir e assistir.</p>
-                
-                <!-- Vídeos em Accordion --><div class="space-y-3">
-                    <!-- Vídeo 1 --><details>
-                        <summary>Os 4 Domínios da Inteligência Emocional (8 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/DuS8apLC-KI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <!-- Vídeo 2 --><details>
-                        <summary>12 traços que pessoas inteligentes emocionalmente compartilham (12 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/Ez1ktjDjRt4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <!-- Vídeo 3 --><details>
-                        <summary>Treine a inteligência emocional do seu cérebro com metacognição (3 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/LkPp_lMzLts" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                </div>
-            </section>
-
-            <!-- Atividade 2 --><section id="atividade2" class="bg-white p-6 md:p-8 rounded-xl shadow-lg transition-all hover:shadow-xl scroll-mt-40">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-2xl font-bold text-blue-700">Atividade 2: Leitura Complementar</h3>
-                    <span class="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full whitespace-nowrap">Opcional (25 min)</span>
-                </div>
-                <p class="text-gray-600 mb-6">Para complementar os vídeos, você pode ler o resumo do livro "Inteligência Emocional" de Daniel Goleman.</p>
-                <a href="https://drive.google.com/file/d/1Wkf6Hsz-tfwuFagIAxdl-c5IcYd2VHrl/view?usp=sharing" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                    Acessar Resumo (Google Drive)
-                </a>
-            </section>
-
-            <!-- Atividade 3 --><section id="atividade3" class="bg-white p-6 md:p-8 rounded-xl shadow-lg transition-all hover:shadow-xl scroll-mt-40">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-2xl font-bold text-blue-700">Atividade 3: Autoavaliação sobre I.E.</h3>
-                    <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full whitespace-nowrap">40 minutos</span>
-                </div>
-                <p class="text-gray-600 mb-6">Acesse o formulário abaixo e responda as questões para uma autoavaliação.</p>
-                <a href="https://forms.gle/aESpfzHMbkipG8Cs9" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="inline-flex items-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-200">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="m9 12 2 2 4-4"></path></svg>
-                    Responder Formulário (Google Forms)
-                </a>
-                <p class="text-sm text-gray-500 mt-4 italic">Não se preocupe que não teremos acesso a sua pontuação, o intuito é somente fornecer uma ferramenta para autoconhecimento e aperfeiçoamento.</p>
-            </section>
-
-            <!-- Atividade 4 --><section id="atividade4" class="bg-white p-6 md:p-8 rounded-xl shadow-lg transition-all hover:shadow-xl scroll-mt-40">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-2xl font-bold text-blue-700">Atividade 4: Desamparo Aprendido e Efeito Pigmaleão</h3>
-                    <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full whitespace-nowrap">45 minutos</span>
-                </div>
-                <p class="text-gray-600 mb-6">Como vocês viram na primeira e segunda atividades, a inteligência emocional é essencial para a função de liderança. Nos vídeos a seguir vamos mostrar outros dois conceitos que potencializam a necessidade de desenvolvimento da Inteligência Emocional para liderança e gestão do time: o conceito de Desamparo Aprendido (Learned Helplessness) e o Efeito Pigmaleão.</p>
-
-                <!-- Vídeos em Accordion --><h4 class="text-lg font-semibold text-gray-800 mb-4">Vídeos</h4>
-                <div class="space-y-3 mb-6">
-                    <!-- Vídeo 1 --><details>
-                        <summary>Desamparo e Otimismo Aprendido (6 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/J4KyA492sIA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <!-- Vídeo 2 --><details>
-                        <summary>Desamparo Aprendido na Prática (7 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/4r74ovaqZ5o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <!-- Vídeo 3 --><details>
-                        <summary>Efeito Pigmaleão (5 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/ubgKHHukjnk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                </div>
-
-                <!-- Textos recolhíveis (Accordion) --><h4 class="text-lg font-semibold text-gray-800 mb-4">Reflexão</h4>
-                <p class="text-gray-600 mb-6">Passe o mouse (ou clique, em dispositivos móveis) sobre os cards abaixo para ler as reflexões:</p>
-
-                <!-- Container dos Flip Cards --><div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-                    <!-- Card 1: I.E. e Desamparo --><div class="flip-card h-80 md:h-96" tabindex="0"> <!-- Container com altura definida e foco --><div class="flip-card-inner shadow-lg">
-                            <!-- Frente do Card COM IMAGEM --><div class="flip-card-front text-white" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.imgur.com/gMAGCym.png'); background-size: cover; background-position: center;">
-                                <h5 class="text-xl font-bold mb-2">Relação: Inteligência Emocional e Desamparo Aprendido</h5>
-                                <p class="font-medium text-gray-200">Clique para virar</p>
-                            </div>
-                            <!-- Verso do Card --><div class="flip-card-back">
-                                <h5 class="text-xl font-bold mb-3 border-b border-white/30 pb-2">I.E. e Desamparo Aprendido</h5>
-                                <p class="text-sm">A teoria da inteligência emocional e o conceito de desamparo aprendido (learned helplessness) estão interligados, pois a inteligência emocional pode ser uma chave para prevenir ou superar o desamparo aprendido. Indivíduos com alta inteligência emocional são capazes de reconhecer e gerenciar suas emoções, o que os ajuda a manter a motivação e o controle diante de adversidades, prevenindo a sensação de impotência característica do desamparo aprendido. Em contraste, aqueles com baixa inteligência emocional, que não conseguem lidar adequadamente com suas emoções ou entender suas reações, podem se sentir mais vulneráveis à sensação de que suas ações não têm efeito, o que reforça o ciclo de desamparo. Portanto, o desenvolvimento da inteligência emocional pode ajudar a quebrar o ciclo do desamparo aprendido, promovendo a resiliência e a percepção de controle sobre as situações.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: Desamparo e Pigmaleão (IMAGEM ALTERADA) --><div class="flip-card h-80 md:h-96" tabindex="0">
-                        <div class="flip-card-inner shadow-lg">
-                            <!-- Frente do Card COM IMAGEM --><div class="flip-card-front text-white" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.imgur.com/gIizl9h.jpeg'); background-size: cover; background-position: center;">
-                                <h5 class="text-xl font-bold mb-2">Relação: Desamparo e Efeito Pigmaleão</h5>
-                                <p class="font-medium text-gray-200">Clique para virar</p>
-                            </div>
-                            <!-- Verso do Card --><div class="flip-card-back">
-                                <h5 class="text-xl font-bold mb-3 border-b border-white/30 pb-2">Desamparo e Efeito Pigmaleão</h5>
-                                <p class="text-sm">O conceito de desamparo aprendido (learned helplessness) e o efeito Pigmaleão (ou efeito Rosenthal) podem ser relacionados, pois ambos envolvem a forma como as crenças e expectativas moldam o comportamento e o desempenho de um indivíduo. O desamparo aprendido ocorre quando uma pessoa, após repetidas experiências de falha ou falta de controle, passa a acreditar que não pode mudar suas circunstâncias, resultando em passividade e falta de motivação. Em contraste, o efeito Pigmaleão descreve como as expectativas de outra pessoa sobre alguém podem influenciar o desempenho dessa pessoa: quando um líder ou professor tem altas expectativas, ele tende a gerar um desempenho melhor no indivídu(o, que, por acreditar nessas expectativas, se esforça mais para alcançá-las, o contrário também é verdadeiro. Ambos os conceitos mostram como crenças e percepções, seja sobre a própria capacidade ou sobre as expectativas dos outros, têm um grande impacto no comportamento. Dessa forma, a maneira como as pessoas percebem suas capacidades e o que os outros esperam delas pode ser um fator determinante para o sucesso ou o fracasso em diversas situações.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Papel do Líder --><div class="flip-card h-80 md:h-96" tabindex="0">
-                        <div class="flip-card-inner shadow-lg">
-                            <!-- Frente do Card COM IMAGEM --><div class="flip-card-front text-white" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.imgur.com/6wAYF32.jpeg'); background-size: cover; background-position: center;">
-                                <h5 class="text-xl font-bold mb-2">O Papel do Líder</h5>
-                                <p class="font-medium text-gray-200">Clique para virar</p>
-                            </div>
-                            <!-- Verso do Card --><div class="flip-card-back">
-                                <h5 class="text-xl font-bold mb-3 border-b border-white/30 pb-2">O Papel do Líder</h5>
-                                <p class="text-sm mb-3">Um líder que não está atento às ações provocadas pelo efeito Pigmaleão pode, inadvertidamente, criar ou reforçar o efeito de desamparo aprendido (learned helplessness) em sua equipe. Quando os colaboradores sentem que seu trabalho é constantemente subestimado ou que não têm apoio para se desenvolver, isso pode levá-los a desistir de tentar ou a se sentirem impotentes diante das dificuldades, caracterizando o desamparo aprendido. Eles podem acreditar que, por mais que se esforcem, nada mudará, o que reduz a motivação e o engajamento, gerando um ciclo de passividade e desânimo. Além disso, a falta de feedback positivo, reconhecimento ou oportunidades de crescimento pode reforçar a sensação de que suas ações são inúteis, alimentando ainda mais o desamparo aprendido.</p>
-                                <p class="text-sm">Portanto, ao não estar atento ao poder das expectativas que transmite e ao não proporcionar apoio, encorajamento e confiança, o líder pode, sem querer, contribuir para a criação de um ambiente de impotência e desesperança entre os membros da sua equipe.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
-                    <p class="text-blue-800 font-semibold">Tendo tudo isso em vista, entra a importância de o líder trabalhar em si e junto à sua equipe o reforço de características de <strong class="font-bold">resiliência, paciência e perseverança</strong>.</p>
-                </div>
-                
-            </section>
-
-            <!-- Atividade 5 --><section id="atividade5" class="bg-white p-6 md:p-8 rounded-xl shadow-lg transition-all hover:shadow-xl scroll-mt-40">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-2xl font-bold text-blue-700">Atividade 5: Resiliência, Paciência e Perseverança</h3>
-                    <span class="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full whitespace-nowrap">Opcional (25 min)</span>
-                </div>
-                <p class="text-gray-600 mb-6">Assista aos vídeos na sequência, pois fazem parte de uma série. Clique no título para expandir e assistir.</p>
-                
-                <!-- Vídeos em Accordion --><div class="space-y-3">
-                    <!-- Vídeo 1 --><details>
-                        <summary>Vencedores e perdedores (4 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/MZ0nRrTptL0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <!-- Vídeo 2 --><details>
-                        <summary>O processo (6 minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/ujVudnpc_IE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <!-- Vídeo 3 --><details>
-                        <summary>Autotelismo (10 Minutos)</summary>
-                        <div>
-                            <div class="aspect-video w-full">
-                                <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/zhYw8YqLtxI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                </div>
-
-                <!-- Texto Finalizando --><div class="mt-6">
-                    <h4 class="text-lg font-semibold text-gray-800 mb-2">Finalizando (ler após assistir os vídeos):</h4>
-                    <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg prose max-w-none text-gray-700">
-                        <p>Nos dias atuais, em que a pressa por resultados rápidos e a pressão por desempenho são recorrentes, é essencial que um líder saiba lidar com falhas e frustrações sem cair no <strong>desamparo aprendido</strong>. Para isso, devemos fortalecer os atributos de <strong>resiliência</strong>, <strong>paciência</strong> e <strong>perseverança</strong>, características que podem ser fortalecidas pelo conceito de <strong>autotelismo</strong> descrito no vídeo. Um líder que se engaja em suas atividades pela satisfação intrínseca do processo, e não pela busca incessante de recompensas externas, é capaz de enfrentar obstáculos de forma equilibrada e positiva. Ao focar no aprendizado e crescimento contínuo, ele demonstra resiliência, utilizando as falhas como oportunidades de melhoria, e paciência, reconhecendo que grandes resultados exigem tempo e esforço. A perseverança se manifesta na capacidade de continuar se dedicando a longo prazo, sem desanimar pela ausência de resultados imediatos. Dessa forma, ele não só promove um ambiente de trabalho mais saudável e sustentável, como também inspira sua equipe a valorizar o processo, mantendo a motivação e o engajamento, mesmo diante das dificuldades.</p>
-                    </div>
-                </div>
-
-            </section>
-
-        </main>
-
-        <!-- Rodapé --><footer class="text-center p-8 text-gray-600 border-t border-gray-200 bg-white mt-8">
-            <p class="font-semibold">Especialização em Liderança e Gestão em Saúde.</p>
-            <p class="text-sm mt-2">© 2025 - Escola de Saúde Pública de Florianópolis</p>
-        </footer>
-    </div> <!-- Fim do #main-content -->
-
-    <!-- SCRIPT DE LOGIN -->
-    <script>
-        function checkPassword() {
-            const correctPassword = "esp2025";
-            const input = document.getElementById('password-input');
-            const overlay = document.getElementById('login-overlay');
-            const content = document.getElementById('main-content');
-            const errorMessage = document.getElementById('error-message');
-            const loginBox = document.getElementById('login-box');
-
-            if (input.value === correctPassword) {
-                // Senha correta: esconde o overlay e mostra o conteúdo
-                overlay.classList.add('hidden');
-                content.classList.remove('hidden');
-            } else {
-                // Senha incorreta: mostra erro e treme a caixa
-                errorMessage.classList.remove('hidden');
-                input.value = ""; // Limpa o campo
-                
-                // Adiciona a classe 'shake'
-                loginBox.classList.add('shake');
-                
-                // Remove a classe 'shake' após a animação (500ms)
-                setTimeout(() => {
-                    loginBox.classList.remove('shake');
-                }, 500); 
-            }
-        }
-
-        // Adiciona o evento de clique ao botão
-        document.getElementById('login-button').addEventListener('click', checkPassword);
-
-        // Adiciona o evento de "Enter" ao campo de senha
-        document.getElementById('password-input').addEventListener('keyup', function(event) {
-            // Esconde a mensagem de erro ao começar a digitar novamente
-            document.getElementById('error-message').classList.add('hidden');
-            
-            // Verifica se a tecla pressionada foi "Enter"
-            if (event.key === 'Enter') {
-                checkPassword();
-            }
-        });
-    </script>
+  <div class="moldura">
+    <iframe
+      src="https://script.google.com/macros/s/AKfycby646tPC0vz6qfwhPf7aOOCrWxpFSyBtihHe0LwmsQUKWiIVrTzuh5gTk845Y2M_gQJ/exec"
+      title="Inteligência Emocional"
+      allow="fullscreen; clipboard-write"
+      allowfullscreen>
+    </iframe>
+  </div>
 
 </body>
+
 </html>
